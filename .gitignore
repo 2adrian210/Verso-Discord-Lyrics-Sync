@@ -1,0 +1,37 @@
+# NUNCA suba seu token / segredos
+token.txt
+accounts.json
+accounts.json.tmp
+.env
+config.json
+spotify/config.json
+
+# Configuracao local do usuario (intervalo e idioma escolhidos)
+interval.txt
+lang.txt
+ui-settings.json
+ui-settings.json.tmp
+render-*.png
+render-log.txt
+water-motion.gif
+viscous-drag.gif
+universal-liquid.gif
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vs/
+.idea/
+.codex/
+Verso-Source*.zip
+
+# Build do PyInstaller (.exe) - nao versionar, vai como release
+build/
+dist/
+*.spec
+!packaging/Verso.spec
+!packaging/Installer.spec
+build-tools/
+lyrics-cache.sqlite3*

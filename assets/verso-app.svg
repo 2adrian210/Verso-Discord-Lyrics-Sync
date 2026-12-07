@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="body" x1="30" y1="18" x2="224" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#253f60"/><stop offset=".55" stop-color="#132238"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+    <linearGradient id="edge" x1="28" y1="15" x2="228" y2="243" gradientUnits="userSpaceOnUse"><stop stop-color="#e4f4ff" stop-opacity=".78"/><stop offset=".45" stop-color="#9bcbf6" stop-opacity=".15"/><stop offset="1" stop-color="#a6d7ff" stop-opacity=".48"/></linearGradient>
+    <linearGradient id="wave" x1="64" y1="73" x2="196" y2="184" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#aed9ff"/></linearGradient>
+  </defs>
+  <rect x="9" y="9" width="238" height="238" rx="62" fill="url(#body)" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M42 53 Q51 33 78 31 H174" fill="none" stroke="#e8f7ff" stroke-opacity=".17" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 119 V137 M88 92 V164 M116 65 V191 M144 100 V156 M172 82 V174 M200 116 V140" fill="none" stroke="url(#wave)" stroke-width="12" stroke-linecap="round"/>
+</svg>

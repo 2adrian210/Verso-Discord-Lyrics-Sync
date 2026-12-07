@@ -1,0 +1,74 @@
+LiquidGlass Qt Quick port
+Source: https://github.com/shayann07/liquidglass/tree/9effb52bcb9d36e8048666b935f9d4ac46b99b47/ports/qt
+Commit: 9effb52bcb9d36e8048666b935f9d4ac46b99b47
+License: Apache-2.0 (see LiquidGlass-LICENSE and LiquidGlass-NOTICE)
+Downloaded: 2026-12-06
+Verso modifications: clear optical preset, no scatter/tonal frosting, expanded backdrop capture, convex magnification, pointer/press lighting.
+QSB binaries generated locally with official PySide6 6.12.1 shader baker.
+Build command: pyside6-qsb --glsl '300 es,330' --hlsl 50 --msl 12 -o <shader>.qsb <shader>
+Original upstream SHA-256 source files:
+36C32658264ACC53FF0AE3F8E08790BFB4D69E50A665F53AA96E8F1272F90D39  LiquidGlass\GlassEffect.qml
+48C125756E2B4F7AC4265890F3100259284DD59C7C699CA99A6BBE61A6F62047  LiquidGlass\GlassSurface.qml
+C9FD1A0FF71CA2F510C1B6902E21FB1DF2B6FDC7DF9E49D346D0F16F58DDA3CD  LiquidGlass\material.js
+577DC71FE2A1343055477F35FCC00E32DDCE4998B4BD739B74CB7EEB1A3E9D36  LiquidGlass\qmldir
+2232DF7EE5D10B772E878593804C96C93E704465AC920FCCAF67AF41EF984951  LiquidGlass\shaders\liquidglass.frag
+C5D0A68E40EAB69A3D9199E289C090338811A2596A97A13FFAA41B09E14C682F  LiquidGlass\shaders\liquidglass.vert
+Initial generated QSB SHA-256 (before clear preset):
+1E8BC56E9DC3964B0104E203B2209D7642758F1FE237F1E59765565E418D3659  LiquidGlass\shaders\liquidglass.frag.qsb
+20EE2764B928C627033DF8AD9BF8501DC307804228F1D343C3496E8FFD6B3E0A  LiquidGlass\shaders\liquidglass.vert.qsb
+
+Clear material modified file SHA-256:
+ffd04e03fefd826d6990d2b8178dea149743be1875d48d33bc107ae26ad805ce  LiquidGlass/GlassSurface.qml
+4511cce536e25a93061bde36561a0d92f0f245fd446352453f663e52837fa2b6  LiquidGlass/material.js
+211a23bab57c9ab7382d0a703b5a1fae5957e66b7d12741525f0083aded2a3b8  LiquidGlass/shaders/liquidglass.frag
+0f6c31a3b4c08b6240ab5030cc2e0b1502e7db2312fb41b9b2c8b46267d37adc  LiquidGlass/shaders/liquidglass.frag.qsb
+
+Strong glass revision: deeper/wider Snell lens, 6.5% convex magnification, blur sample mix 0.05, on/off support.
+Current modified file SHA-256:
+a1c1aa2e22894f868ab3fa92c8699931fadc1a622df631d1b96fe44215e966c5  LiquidGlass/GlassSurface.qml
+79754ef5221c7b810dd1ebc350c9a3e3195a01f019e07a5c8d64734b8165022c  LiquidGlass/GlassEffect.qml
+3092ed712540b1c1fb1b485308219c201d0534527ab8d5272c35c0a11fa411bc  LiquidGlass/material.js
+a3b07ed16f189036f4617b647559ff5badd7c2fc88a31162d0798e16413b3630  LiquidGlass/shaders/liquidglass.vert
+47f293dcf88eed21071563ae3fe506648026a8825d6657fa13ab9a6875bca70a  LiquidGlass/shaders/liquidglass.frag
+c5a0f78bca27e2b007f888263dff082fbd30b33fbdf0184823645739e1d4b8f2  LiquidGlass/shaders/liquidglass.vert.qsb
+f1c0500b80808d1a87205a72d3a181bc7d806fd906f9b09f504356ed377e8e3f  LiquidGlass/shaders/liquidglass.frag.qsb
+
+Visual tuning: blur mix 0.15, reflection/specular gain 1.25; clock uses matching values.
+Latest material SHA-256:
+f9b52ca6f7a03da3e18d3e3cac4907c1ad1df3f2019adfc314cac0ae649a39c2  LiquidGlass/material.js
+
+Liquid interaction revision: nested glass follows ancestor spring/transition only while moving.
+5a13e3cff6ed802aed86e77265ef5614718f563833c0cdf6dd12361205a8c107  LiquidGlass/GlassSurface.qml
+
+Water revision: two dispersing capillary-wave impulses, normal-based refraction, moving silhouette and finite wall-clock decay; base blur0.15/reflection1.25 retained.
+Current modified source/binary SHA-256:
+1a5b46735f42654c77efc3da0888def541562851164f5088796ecd9409369cf8  LiquidGlass/GlassSurface.qml
+345d9ea65d7600968887ef3ff121fc4ad3d816cfd632f78d4518105b13a68b76  LiquidGlass/GlassEffect.qml
+f9b52ca6f7a03da3e18d3e3cac4907c1ad1df3f2019adfc314cac0ae649a39c2  LiquidGlass/material.js
+bf43fb48b5c7306a8539fe2da18f434b27a508c28f6a332b92940870081ef1ee  LiquidGlass/shaders/liquidglass.vert
+66b1f723bafacda172951ca7af088e1ad26013695e944310ed3546e815818e5f  LiquidGlass/shaders/liquidglass.frag
+a5f04db6b0ee8e55a9897f9f2ecfb5725b9e78b89f087a530e479c36e3685e67  LiquidGlass/shaders/liquidglass.vert.qsb
+4d11a86e9da8d3a2df69cf08def68e373fcd5f0bf93339e3aed0f67310249f0f  LiquidGlass/shaders/liquidglass.frag.qsb
+
+Viscous drag revision: original Verso shaders in ui/shaders/viscous-panel.vert,
+viscous-panel.frag and window-water.frag advect the complete RGBA scene with a
+held contact, directional edge lag and connected gravity-biased lobes. They are
+separate from the vendored material. Drag/release/transition no longer emit
+capillary packets; click impulses retain the material above. Base blur 0.15 and
+reflection 1.25 are unchanged. QSB binaries use the build command documented above.
+
+Scene touch revision: original window-water.frag additionally accepts three finite
+press impulses (uTap0/1/2), refracting the complete scene. SurfaceInput observes
+window events without an input overlay; each press emits once. Panel drag uses
+the same observer across the whole surface, preserving editor/scrollbar grabs.
+
+Gentle motion revision: global press refraction capped at 2.5 DIP with finite
+1.5-second decay; panel pull limit 48 DIP and reduced native-window drag gain.
+The separate original cursor-glass.frag refracts the live composed scene and
+is outside its captured subtree. Material blur 0.15/reflection 1.25 retained.
+
+Jelly movement revision: the original Verso viscous-panel vertex/fragment pair
+adds a finite uJelly displacement of the complete RGBA raster; drag release
+uses unequal damped modes with an exact 720ms reset. Native-window movement
+uses two coupled spring scales and a bounded release. These changes remain
+separate from the upstream material; click-wave strength is unchanged.

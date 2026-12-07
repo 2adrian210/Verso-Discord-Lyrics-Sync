@@ -1,0 +1,32 @@
+Icons: Lucide, https://github.com/lucide-icons/lucide, ISC license in icons/LICENSE.
+SVG strokes changed to white and dark ink for the two themes. No background.
+
+Wallpaper: Parbat Dawn, snow-capped mountain at night.
+https://unsplash.com/photos/snow-capped-mountain-at-night-3s85IxVDyXE
+https://images.unsplash.com/photo-1574610758891-5b809b6e6e2e
+Unsplash License: https://unsplash.com/license
+
+Font: DM Sans, SIL Open Font License, fonts/OFL.txt.
+Glass shader and attribution: ../ui/vendor/SOURCES.txt.
+Visual reference: Serpantinum, https://github.com/ilyamiro/serpantinum.
+No Serpantinum source code copied.
+
+Cursor: original Verso analytic glass lens in ../ui/shaders/cursor-glass.frag.
+GlassCursor.qml samples the live scene outside its captured subtree. Pointer
+state is event-driven, scoped to the main app window. No operating-system
+cursor assets are replaced.
+
+Windows app icon: original Verso vector artwork, verso-app.svg. Converted locally
+to a multiresolution ICO with packaging/make_icon.py.
+
+Startup portrait: user-provided Node e coelho.png, copied unchanged as
+creator-portrait.png. Discord avatar decoration is fetched from the connected
+account's official CDN asset and cached locally; it is not bundled with the app.
+APNG decorations are losslessly converted to animated WebP for Qt playback.
+
+GitHub startup icon: Primer Octicons mark-github, MIT.
+https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg
+https://github.com/primer/octicons/blob/main/LICENSE
+Discord startup icon: Simple Icons, CC0.
+https://github.com/simple-icons/simple-icons/blob/develop/icons/discord.svg
+https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md

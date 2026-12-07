@@ -1,0 +1,9 @@
+requests
+syncedlyrics
+winrt-runtime
+winrt-Windows.Media.Control
+winrt-Windows.Foundation
+PySide6-Essentials>=6.8
+PySide6-Addons>=6.8
+Pillow>=10.0
+winrt-Windows.Storage.Streams
