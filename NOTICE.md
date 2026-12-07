@@ -4,7 +4,7 @@
 
 - Perfil: https://github.com/2adrian210
 - Repositório oficial: https://github.com/2adrian210/Verso-Discord-Lyrics-Sync
-- Discord: https://discord.gg/Qny9Xn5p9D
+- Discord: https://discord.gg/4X8MpAveNM
 
 O código é livre conforme a licença MIT incluída em LICENSE. A disponibilidade
 do código não atribui a quem o consulta a autoria, a manutenção ou a identidade

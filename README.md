@@ -8,7 +8,7 @@ A letra da sua música, no seu status do Discord.
 
 O Verso acompanha o que você está ouvindo no Windows e sincroniza as letras com o Discord. Uma interface com wallpaper, controles em Liquid Glass e animações que acompanham seus movimentos.
 
-**[Baixar nas Releases](https://github.com/2adrian210/Verso-Discord-Lyrics-Sync/releases/latest)** · [Discord](https://discord.gg/Qny9Xn5p9D) · [GitHub](https://github.com/2adrian210)
+**[Baixar nas Releases](https://github.com/2adrian210/Verso-Discord-Lyrics-Sync/releases/latest)** · [Discord](https://discord.gg/4X8MpAveNM) · [GitHub](https://github.com/2adrian210)
 
 ## Sua música no Discord
 

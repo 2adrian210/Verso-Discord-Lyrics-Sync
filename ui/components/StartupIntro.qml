@@ -147,7 +147,7 @@ Item {
                 text: "Discord"
                 backdrop: intro.backdrop
                 iconSource: "../../assets/icons/discord.svg"
-                onClicked: Qt.openUrlExternally("https://discord.gg/Qny9Xn5p9D")
+                onClicked: Qt.openUrlExternally("https://discord.gg/4X8MpAveNM")
             }
         }
         Item { width: 1; height: 18 }
