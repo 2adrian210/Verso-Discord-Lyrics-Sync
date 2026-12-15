@@ -28,6 +28,21 @@ class DesktopTests(unittest.TestCase):
 
 @unittest.skipUnless(sys.platform == 'linux', 'Linux D-Bus dependency')
 class MediaTests(unittest.IsolatedAsyncioTestCase):
+    async def test_active_token_never_written_as_plaintext(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'VERSO_DATA_DIR': folder, 'DISCORD_TOKEN': ''}):
+            import lyrics
+            saved = {}
+            with patch('keyring.backends.SecretService.Keyring') as backend:
+                backend.return_value.set_password.side_effect = lambda service, key, token: saved.update({key: token})
+                backend.return_value.get_password.side_effect = lambda service, key: saved.get(key)
+                lyrics.save_token('isolated-test-secret')
+                content = Path(lyrics._token_file()).read_text()
+                self.assertNotIn('isolated-test-secret', content)
+                self.assertTrue(content.startswith('keyring:'))
+                self.assertEqual(lyrics.load_token(), 'isolated-test-secret')
+                lyrics.save_token('')
+                self.assertEqual(lyrics.load_token(), '')
+
     @unittest.skipUnless(os.environ.get('DBUS_SESSION_BUS_ADDRESS'), 'Private test session bus required')
     async def test_real_mpris_session_bus(self):
         from dbus_next import Variant

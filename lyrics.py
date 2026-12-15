@@ -58,12 +58,39 @@ def load_token():
     path = _token_file()
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
-            return f.read().strip()
+            stored = f.read().strip()
+        if sys.platform == "linux" and stored:
+            try:
+                if stored.startswith("keyring:"):
+                    import base64
+                    from linux_secrets import protect
+                    return protect(base64.b64decode(stored[8:], validate=True), decrypt=True).decode("utf-8")
+                # Migrate a legacy local token to the desktop keyring.
+                save_token(stored)
+            except (OSError, ValueError):
+                return ""
+        return stored
 
     return ""
 
 
 def save_token(token):
+    if sys.platform == "linux":
+        import base64
+        import hashlib
+        from pathlib import Path
+        from linux_secrets import protect
+        path = Path(_token_file())
+        if not token.strip():
+            path.unlink(missing_ok=True)
+            return
+        reference = 'active-' + hashlib.sha256(str(path).encode()).hexdigest()
+        protected = protect(token.strip().encode('utf-8'), reference=reference)
+        temporary = path.with_suffix('.tmp')
+        temporary.write_text('keyring:' + base64.b64encode(protected).decode('ascii'), encoding='ascii')
+        temporary.chmod(0o600)
+        os.replace(temporary, path)
+        return
     with open(_token_file(), "w", encoding="ascii", errors="ignore") as f:
         f.write(token.strip())
 

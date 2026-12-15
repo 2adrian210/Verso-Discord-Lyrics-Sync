@@ -4,7 +4,7 @@ import uuid
 PREFIX = b'verso-secret-service:'
 
 
-def protect(data, decrypt=False):
+def protect(data, decrypt=False, reference=None):
     try:
         from keyring.backends.SecretService import Keyring
         keyring = Keyring()
@@ -16,7 +16,7 @@ def protect(data, decrypt=False):
             if token is None:
                 raise OSError('Conta não encontrada no chaveiro do sistema.')
             return token.encode('utf-8')
-        reference = uuid.uuid4().hex
+        reference = reference or uuid.uuid4().hex
         keyring.set_password('Verso Discord', reference, data.decode('utf-8'))
         return PREFIX + reference.encode('ascii')
     except OSError:

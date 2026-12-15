@@ -840,7 +840,7 @@ class Backend(QObject):
                     self._store.update(self._active_id, avatarOverride=self._settings.pop("avatar"))
                     self._save_settings()
             except OSError:
-                self.toast.emit("Não foi possível salvar esta conta no Windows.")
+                self.toast.emit("Não foi possível salvar esta conta. Confira o chaveiro do sistema." if sys.platform == "linux" else "Não foi possível salvar esta conta no Windows.")
             else:
                 if kind == "link":
                     self.toast.emit("Conta vinculada.")
