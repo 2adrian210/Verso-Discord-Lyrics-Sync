@@ -1,4 +1,4 @@
-"""Local account metadata and Windows user-bound DPAPI token storage."""
+"""Account metadata with Windows DPAPI or Linux desktop keyring protection."""
 from __future__ import annotations
 
 import base64

@@ -28,6 +28,54 @@ class DesktopTests(unittest.TestCase):
 
 @unittest.skipUnless(sys.platform == 'linux', 'Linux D-Bus dependency')
 class MediaTests(unittest.IsolatedAsyncioTestCase):
+    @unittest.skipUnless(os.environ.get('DBUS_SESSION_BUS_ADDRESS'), 'Private test session bus required')
+    async def test_real_mpris_session_bus(self):
+        from dbus_next import Variant
+        from dbus_next.aio import MessageBus
+        from dbus_next.constants import PropertyAccess
+        from dbus_next.service import ServiceInterface, dbus_property, method
+        from linux_media import MediaManager, PLAYER, PATH, PlaybackStatus
+
+        class Player(ServiceInterface):
+            def __init__(self):
+                super().__init__(PLAYER)
+                self.next_called = False
+
+            @dbus_property(access=PropertyAccess.READ)
+            def PlaybackStatus(self) -> 's':
+                return 'Playing'
+
+            @dbus_property(access=PropertyAccess.READ)
+            def Position(self) -> 'x':
+                return 4500000
+
+            @dbus_property(access=PropertyAccess.READ)
+            def Metadata(self) -> 'a{sv}':
+                return {'xesam:title': Variant('s', 'Verso isolated test'),
+                        'xesam:artist': Variant('as', ['Test artist'])}
+
+            @method()
+            def Next(self):
+                self.next_called = True
+
+        server = await MessageBus().connect()
+        client = await MessageBus().connect()
+        player = Player()
+        try:
+            server.export(PATH, player)
+            await server.request_name('org.mpris.MediaPlayer2.versotest')
+            manager = MediaManager(client)
+            session = manager.get_current_session()
+            props = await session.try_get_media_properties_async()
+            self.assertEqual(props.title, 'Verso isolated test')
+            self.assertEqual(session.get_playback_info().playback_status, PlaybackStatus.PLAYING)
+            self.assertEqual(session.get_timeline_properties().position.total_seconds(), 4.5)
+            await session.try_skip_next_async()
+            self.assertTrue(player.next_called)
+        finally:
+            server.disconnect()
+            client.disconnect()
+
     async def test_player_selection_timeline_and_controls(self):
         from dbus_next import Variant
         from linux_media import Session, PlaybackStatus
