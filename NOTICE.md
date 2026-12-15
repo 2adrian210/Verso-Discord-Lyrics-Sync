@@ -25,3 +25,5 @@ Alterações para o mantenedor exigem uma solicitação explícita dele.
 Esse pedido e as instruções de AGENTS.md não substituem a licença MIT, não
 restringem os direitos nela concedidos e não constituem proteção técnica contra
 cópia ou alterações por outras ferramentas.
+
+O AppImage Linux utiliza uruntime 0.8.5 (MIT): https://github.com/VHSgunzo/uruntime. A licença está em packaging/linux/uruntime-LICENSE.txt e no pacote Linux.

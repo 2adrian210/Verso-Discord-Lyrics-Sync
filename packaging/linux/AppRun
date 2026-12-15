@@ -1,4 +1,39 @@
 #!/usr/bin/env sh
 set -eu
 appdir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-exec "$appdir/usr/verso/Verso" "$@"
+# KDE/qt6ct paths target the system Qt, not the private PySide6 runtime.
+unset QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH QT_QPA_PLATFORMTHEME
+unset QML2_IMPORT_PATH QML_IMPORT_PATH
+if [ -n "${VERSO_QPA_PLATFORM:-}" ]; then
+    export QT_QPA_PLATFORM="$VERSO_QPA_PLATFORM"
+elif [ -n "${DISPLAY:-}" ]; then
+    export QT_QPA_PLATFORM="xcb;wayland"
+elif [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    export QT_QPA_PLATFORM="wayland;xcb"
+fi
+export QSG_RHI_BACKEND="${QSG_RHI_BACKEND:-opengl}"
+if [ "${1:-}" = "--safe-mode" ]; then
+    shift
+    export LIBGL_ALWAYS_SOFTWARE=1
+fi
+ulimit -c 0 2>/dev/null || true
+log=/dev/stderr
+state="${XDG_STATE_HOME:-$HOME/.local/state}/verso"
+if mkdir -p "$state" 2>/dev/null && (umask 077; : > "$state/startup.log") 2>/dev/null; then
+    log="$state/startup.log"
+fi
+status=0
+"$appdir/usr/verso/Verso" "$@" 2>>"$log" || status=$?
+# A native GL abort gets one Mesa software-GL retry, keeping ShaderEffects.
+case "$status" in
+    134|139)
+        if [ "${LIBGL_ALWAYS_SOFTWARE:-0}" != 1 ]; then
+            export LIBGL_ALWAYS_SOFTWARE=1
+            "$appdir/usr/verso/Verso" "$@" 2>>"$log" && exit 0
+        fi
+        ;;
+esac
+if [ "$status" -ne 0 ]; then
+    printf 'Verso não iniciou. Detalhes: %s\n' "$log" >&2
+fi
+exit "$status"

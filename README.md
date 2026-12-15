@@ -44,7 +44,7 @@ chmod +x Verso-*-x86_64.AppImage
 
 Requer uma distribuição com glibc 2.35 ou superior (Ubuntu 22.04 ou equivalente), sessão gráfica e player com MPRIS habilitado, como Spotify ou VLC. As contas são protegidas pelo chaveiro Secret Service do desktop, que deve estar disponível e desbloqueado. Contas salvas no Windows precisam ser conectadas novamente no Linux. Dados ficam em `~/.local/share/verso`, respeitando `XDG_DATA_HOME`.
 
-Se o sistema não disponibilizar FUSE, use `./Verso-*-x86_64.AppImage --appimage-extract-and-run`. A disponibilidade da bandeja e do vidro depende do desktop, compositor e driver gráfico. O app mantém uma janela acessível quando não há bandeja.
+A revisão Linux **1.4.3-2** faz extração automática quando FUSE está indisponível e isola o Qt do app das configurações de KDE/qt6ct. Em caso de falha do driver gráfico, use `./Verso-1.4.3-2-x86_64.AppImage --safe-mode`. O diagnóstico de inicialização fica em `~/.local/state/verso/startup.log` (ou `XDG_STATE_HOME/verso/startup.log`). A disponibilidade da bandeja e do vidro depende do desktop, compositor e driver gráfico. O app mantém uma janela acessível quando não há bandeja.
 
 ## Autoria
 

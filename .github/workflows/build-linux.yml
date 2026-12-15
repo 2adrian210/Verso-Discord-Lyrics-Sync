@@ -10,6 +10,7 @@ permissions:
 jobs:
   appimage:
     runs-on: ubuntu-22.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,10 +34,39 @@ jobs:
           mkdir -p build/smoke-profile
           VERSO_DATA_DIR="$PWD/build/smoke-profile" APPIMAGE_EXTRACT_AND_RUN=1 dbus-run-session -- xvfb-run -a bash -c 'openbox >/dev/null 2>&1 & exec timeout 45s dist/Verso-*-x86_64.AppImage --capture "$PWD/build/linux-smoke.png" --pane settings --quit-after-capture'
           test -s build/linux-smoke.png
+      - name: Smoke test current Arch desktop libraries
+        timeout-minutes: 4
+        run: |
+          mkdir -p build/arch-preview
+          docker run --rm \
+            -v "$PWD:/work:ro" \
+            -v "$PWD/build/arch-preview:/preview" \
+            archlinux:base bash -euc '
+              pacman -Syu --noconfirm --needed \
+                mesa libglvnd libxkbcommon-x11 xcb-util-cursor xcb-util-wm \
+                xcb-util-keysyms xcb-util-image xcb-util-renderutil \
+                xorg-server-xvfb xorg-xauth openbox dbus fontconfig ttf-dejavu
+              export VERSO_DATA_DIR=/tmp/verso-arch-profile
+              export LIBGL_ALWAYS_SOFTWARE=1 QSG_RHI_BACKEND=opengl
+              export QT_PLUGIN_PATH=/usr/lib/qt6/plugins
+              export QT_QPA_PLATFORM_PLUGIN_PATH=/usr/lib/qt6/plugins/platforms
+              export QT_QPA_PLATFORMTHEME=qt6ct QML2_IMPORT_PATH=/usr/lib/qt6/qml
+              unset APPIMAGE_EXTRACT_AND_RUN
+              test ! -e /dev/fuse
+              mkdir -p "$VERSO_DATA_DIR"
+              dbus-run-session -- xvfb-run -a bash -c '\''
+                openbox >/dev/null 2>&1 &
+                exec timeout 45s /work/dist/Verso-*-x86_64.AppImage \
+                  --capture /preview/arch-smoke.png --pane settings --quit-after-capture
+              '\''
+              test -s /preview/arch-smoke.png
+            '
       - uses: actions/upload-artifact@v4
         with:
           name: Verso-Linux-Preview
-          path: build/linux-smoke.png
+          path: |
+            build/linux-smoke.png
+            build/arch-preview/arch-smoke.png
       - uses: actions/upload-artifact@v4
         with:
           name: Verso-Linux-x86_64
@@ -44,6 +74,7 @@ jobs:
             dist/*.AppImage
             dist/*.AppImage.sha256
             build/linux-smoke.png
+            build/arch-preview/arch-smoke.png
       - name: Attach to release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
