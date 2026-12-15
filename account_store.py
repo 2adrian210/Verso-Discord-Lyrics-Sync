@@ -15,7 +15,9 @@ class _Blob(ctypes.Structure):
 
 def _crypt(data: bytes, decrypt: bool = False) -> bytes:
     if os.name != "nt":
-        raise OSError("O armazenamento de contas requer a proteção do Windows.")
+        from linux_secrets import protect
+        return protect(data, decrypt=decrypt)
+
     crypt32 = ctypes.WinDLL("crypt32", use_last_error=True)
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
     kernel32.LocalFree.argtypes = [ctypes.c_void_p]

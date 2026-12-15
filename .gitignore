@@ -33,5 +33,6 @@ dist/
 *.spec
 !packaging/Verso.spec
 !packaging/Installer.spec
+!packaging/Verso-Linux.spec
 build-tools/
 lyrics-cache.sqlite3*

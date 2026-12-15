@@ -1,9 +1,12 @@
 requests
 syncedlyrics
-winrt-runtime
-winrt-Windows.Media.Control
-winrt-Windows.Foundation
+winrt-runtime; sys_platform == "win32"
+winrt-Windows.Media.Control; sys_platform == "win32"
+winrt-Windows.Foundation; sys_platform == "win32"
 PySide6-Essentials>=6.8
 PySide6-Addons>=6.8
 Pillow>=10.0
-winrt-Windows.Storage.Streams
+winrt-Windows.Storage.Streams; sys_platform == "win32"
+dbus-next>=0.2.3; sys_platform == "linux"
+keyring>=25; sys_platform == "linux"
+secretstorage>=3.3; sys_platform == "linux"

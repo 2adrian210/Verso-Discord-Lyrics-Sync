@@ -38,6 +38,9 @@ UNICODE_EMOJIS = [{"id": "", "name": emoji, "animated": False, "url": "", "serve
 
 
 def _startup_path():
+    if sys.platform == "linux":
+        from linux_desktop import startup_path
+        return startup_path()
     return Path(os.environ.get("APPDATA", "")) / "Microsoft/Windows/Start Menu/Programs/Startup/DiscordLyricsStatus.vbs"
 
 
@@ -113,18 +116,21 @@ class _MediaWorker(QThread):
                     while not self._commands.empty():
                         method = self._commands.get_nowait()
                         await getattr(session, method)()
-                    playback = session.get_playback_info()
                     props = await session.try_get_media_properties_async()
+                    playback = session.get_playback_info()
                     timeline = session.get_timeline_properties()
                     playing = playback.playback_status == lyrics.PlaybackStatus.PLAYING
                     position = timeline.position.total_seconds()
                     if playing:
                         position += max(0, (datetime.now(timezone.utc) - timeline.last_updated_time).total_seconds())
                     duration = max(0, (timeline.end_time - timeline.start_time).total_seconds())
+                    if sys.platform == "linux":
+                        self._artwork_url = props.artwork
                     artwork_key = f"{props.title}|{props.artist}"
                     if artwork_key != self._artwork_key:
                         self._artwork_key = artwork_key
-                        self._artwork_url = ""
+                        if sys.platform != "linux":
+                            self._artwork_url = ""
                         try:
                             if props.thumbnail:
                                 from winrt.windows.storage.streams import Buffer, InputStreamOptions
@@ -132,7 +138,7 @@ class _MediaWorker(QThread):
                                 size = int(stream.size)
                                 if 0 < size <= 8 * 1024 * 1024:
                                     buffer = await stream.read_async(Buffer(size), size, InputStreamOptions.NONE)
-                                    cache = Path(os.environ.get("LOCALAPPDATA", str(APP_DIR))) / "Verso/artwork"
+                                    cache = APP_DIR / "artwork"
                                     cache.mkdir(parents=True, exist_ok=True)
                                     image = cache / (hashlib.sha256(artwork_key.encode()).hexdigest()[:20] + ".jpg")
                                     image.write_bytes(bytes(buffer))
@@ -170,7 +176,7 @@ class _ProfileWorker(QThread):
         safe_key = str(key)
         if not safe_key or not all(char.isalnum() or char == "_" for char in safe_key):
             safe_key = hashlib.sha256(avatar_url.encode("utf-8")).hexdigest()[:24]
-        cache = Path(os.environ.get("LOCALAPPDATA", str(APP_DIR))) / "Verso/avatars"
+        cache = APP_DIR / "avatars"
         image = cache / f"{user_id}_{safe_key}.{extension}"
         temporary = cache / f".{image.name}.{id(self)}.part"
         try:
@@ -233,7 +239,7 @@ class _ProfileWorker(QThread):
 
     def _cache_decoration(self, user_id, url, asset):
         """Keep transparent decoration animation in a format Qt can play offline."""
-        cache = Path(os.environ.get("LOCALAPPDATA", str(APP_DIR))) / "Verso/avatars"
+        cache = APP_DIR / "avatars"
         animated = cache / f"{user_id}_decoration_{asset}.webp"
         temporary = cache / f".{animated.name}.{id(self)}.part"
         frames = []
@@ -969,6 +975,14 @@ class Backend(QObject):
 
     @Slot(bool)
     def setAutostart(self, enabled):
+        if sys.platform == "linux":
+            from linux_desktop import set_autostart
+            try:
+                set_autostart(enabled)
+            except OSError:
+                self.toast.emit("Não foi possível atualizar a inicialização automática.")
+            self.settingsChanged.emit()
+            return
         try:
             path = _startup_path()
             if enabled:

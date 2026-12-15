@@ -6,9 +6,9 @@
 
 A letra da sua música, no seu status do Discord.
 
-O Verso acompanha o que você está ouvindo no Windows e sincroniza as letras com o Discord. Uma interface com wallpaper, controles em Liquid Glass e animações que acompanham seus movimentos.
+O Verso acompanha o que você está ouvindo no Windows ou Linux e sincroniza as letras com o Discord. Uma interface com wallpaper, controles em Liquid Glass e animações que acompanham seus movimentos.
 
-**[Baixar nas Releases](https://github.com/2adrian210/Verso-Discord-Lyrics-Sync/releases/latest)** · [Discord](https://discord.gg/4X8MpAveNM) · [GitHub](https://github.com/2adrian210)
+**[Baixar nas Releases](https://github.com/2adrian210/Verso-Discord-Lyrics-Sync/releases/latest)** · [Discord](https://discord.gg/Qny9Xn5p9D) · [2adrian210](https://github.com/2adrian210)
 
 ## Sua música no Discord
 
@@ -27,11 +27,24 @@ Janelas flutuantes, vidro com refração, reflexos e um cursor de vidro. Os pain
 - Letras claras, escuras ou automáticas pelo wallpaper.
 - Controles de intensidade para ondas, esticamento e reflexos.
 - Modo leve e opções para desativar os efeitos.
-- Controles de reprodução e funcionamento na bandeja do Windows.
+- Controles de reprodução e funcionamento na bandeja do sistema.
 
 ## Downloads
 
 Os instaladores e as atualizações ficam nas **[Releases](https://github.com/2adrian210/Verso-Discord-Lyrics-Sync/releases)**. Este repositório reúne o código-fonte do projeto.
+
+## Linux
+
+Baixe o arquivo **AppImage x86_64** nas Releases, marque como executável e abra:
+
+```sh
+chmod +x Verso-*-x86_64.AppImage
+./Verso-*-x86_64.AppImage
+```
+
+Requer uma distribuição com glibc 2.35 ou superior (Ubuntu 22.04 ou equivalente), sessão gráfica e player com MPRIS habilitado, como Spotify ou VLC. As contas são protegidas pelo chaveiro Secret Service do desktop, que deve estar disponível e desbloqueado. Contas salvas no Windows precisam ser conectadas novamente no Linux. Dados ficam em `~/.local/share/verso`, respeitando `XDG_DATA_HOME`.
+
+Se o sistema não disponibilizar FUSE, use `./Verso-*-x86_64.AppImage --appimage-extract-and-run`. A disponibilidade da bandeja e do vidro depende do desktop, compositor e driver gráfico. O app mantém uma janela acessível quando não há bandeja.
 
 ## Autoria
 

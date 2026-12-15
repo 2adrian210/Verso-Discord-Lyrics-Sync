@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Verso
+Comment=Lyrics synchronized with Discord
+Exec=Verso
+Icon=verso
+Categories=AudioVideo;Audio;
+Terminal=false
+StartupWMClass=Verso

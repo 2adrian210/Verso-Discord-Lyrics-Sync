@@ -15,18 +15,21 @@ from datetime import datetime, timezone
 import lang
 from lang import t
 
-# winrt foi dividido em vários pacotes; "winsdk" empacota tudo num só.
-# Tentamos os dois para facilitar a instalacao.
-try:
-    from winrt.windows.media.control import (
-        GlobalSystemMediaTransportControlsSessionManager as MediaManager,
-        GlobalSystemMediaTransportControlsSessionPlaybackStatus as PlaybackStatus,
-    )
-except ImportError:  # pragma: no cover
-    from winsdk.windows.media.control import (
-        GlobalSystemMediaTransportControlsSessionManager as MediaManager,
-        GlobalSystemMediaTransportControlsSessionPlaybackStatus as PlaybackStatus,
-    )
+if sys.platform == "linux":
+    from linux_media import MediaManager, PlaybackStatus
+else:
+    # winrt foi dividido em vários pacotes; "winsdk" empacota tudo num só.
+    # Tentamos os dois para facilitar a instalacao.
+    try:
+        from winrt.windows.media.control import (
+            GlobalSystemMediaTransportControlsSessionManager as MediaManager,
+            GlobalSystemMediaTransportControlsSessionPlaybackStatus as PlaybackStatus,
+        )
+    except ImportError:  # pragma: no cover
+        from winsdk.windows.media.control import (
+            GlobalSystemMediaTransportControlsSessionManager as MediaManager,
+            GlobalSystemMediaTransportControlsSessionPlaybackStatus as PlaybackStatus,
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -373,12 +376,12 @@ async def get_media_info():
         session = sessions.get_current_session()
 
         if session:
-            playback = session.get_playback_info()
             props = await session.try_get_media_properties_async()
+            playback = session.get_playback_info()
             timeline = session.get_timeline_properties()
 
             now = datetime.now(timezone.utc)
-            diff = (now - timeline.last_updated_time).total_seconds()
+            diff = max(0, (now - timeline.last_updated_time).total_seconds()) if playback.playback_status == PlaybackStatus.PLAYING else 0
 
             return {
                 "title": props.title,

@@ -56,6 +56,8 @@ def data_dir_path() -> Path:
     override = os.environ.get("VERSO_DATA_DIR", "").strip()
     if override:
         return Path(override).expanduser().resolve()
+    if sys.platform == "linux":
+        return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "verso"
     local = os.environ.get("LOCALAPPDATA")
     return (Path(local) if local else Path.home() / "AppData" / "Local") / "Verso"
 
