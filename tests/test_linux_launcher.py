@@ -22,7 +22,8 @@ class LauncherTests(unittest.TestCase):
         executable.write_text('#!' + sys.executable + '\n' + '''
 import json, os, sys
 keys = ['QT_PLUGIN_PATH', 'QT_QPA_PLATFORM_PLUGIN_PATH', 'QT_QPA_PLATFORMTHEME',
-        'QML2_IMPORT_PATH', 'QML_IMPORT_PATH', 'QT_QPA_PLATFORM', 'LIBGL_ALWAYS_SOFTWARE']
+        'QML2_IMPORT_PATH', 'QML_IMPORT_PATH', 'QT_QPA_PLATFORM', 'LIBGL_ALWAYS_SOFTWARE',
+        'QT_QUICK_CONTROLS_STYLE', 'QT_QUICK_CONTROLS_FALLBACK_STYLE', 'QT_STYLE_OVERRIDE', 'QT_QUICK_BACKEND']
 with open(os.environ['TEST_RECORD'], 'a') as output:
     output.write(json.dumps({'env': {k: os.environ.get(k) for k in keys}, 'args': sys.argv[1:]}) + '\\n')
 if os.environ.get('TEST_ABORT') == '1' and os.environ.get('LIBGL_ALWAYS_SOFTWARE') != '1':
@@ -56,6 +57,14 @@ if os.environ.get('TEST_ABORT') == '1' and os.environ.get('LIBGL_ALWAYS_SOFTWARE
         self.env.update(DISPLAY=':99', WAYLAND_DISPLAY='wayland-0', QT_QPA_PLATFORM='wayland')
         call = self.run_launcher()[0]
         self.assertEqual(call['env']['QT_QPA_PLATFORM'], 'xcb;wayland')
+
+    def test_kde_controls_style_does_not_override_the_bundled_interface(self):
+        self.env.update(QT_QUICK_CONTROLS_STYLE='org.kde.desktop', QT_STYLE_OVERRIDE='kvantum',
+                        QT_QUICK_CONTROLS_FALLBACK_STYLE='org.kde.desktop', QT_QUICK_BACKEND='software')
+        call = self.run_launcher()[0]
+        self.assertEqual(call['env']['QT_QUICK_CONTROLS_STYLE'], 'Basic')
+        for key in ('QT_STYLE_OVERRIDE', 'QT_QUICK_CONTROLS_FALLBACK_STYLE', 'QT_QUICK_BACKEND'):
+            self.assertIsNone(call['env'][key])
 
     def test_explicit_verso_platform_override_is_preserved(self):
         self.env.update(DISPLAY=':99', VERSO_QPA_PLATFORM='wayland')

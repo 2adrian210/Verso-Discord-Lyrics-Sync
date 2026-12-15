@@ -4,6 +4,8 @@ appdir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 # KDE/qt6ct paths target the system Qt, not the private PySide6 runtime.
 unset QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH QT_QPA_PLATFORMTHEME
 unset QML2_IMPORT_PATH QML_IMPORT_PATH
+unset QT_STYLE_OVERRIDE QT_QUICK_CONTROLS_FALLBACK_STYLE QT_QUICK_BACKEND
+export QT_QUICK_CONTROLS_STYLE=Basic
 if [ -n "${VERSO_QPA_PLATFORM:-}" ]; then
     export QT_QPA_PLATFORM="$VERSO_QPA_PLATFORM"
 elif [ -n "${DISPLAY:-}" ]; then
